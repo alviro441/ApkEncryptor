@@ -22,6 +22,15 @@ public class Tools {
 
 
 	public boolean update(String Table,String Field,String Value,String Where,Object WhereValue) {
+		if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+		if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid field name");
+		}
+		if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where field name");
+		}
 		boolean result=false;
 		
 		try {
@@ -44,6 +53,15 @@ public class Tools {
 	
 
 	public boolean update(String Table,String Field,int Value,String Where,String WhereValue) {
+		if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+		if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid field name");
+		}
+		if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where field name");
+		}
 		boolean result=false;
 		
 		try {
@@ -68,6 +86,15 @@ public class Tools {
 
 
 	public boolean addSum(String Table,String Field,int addValue,String Where,String WhereValue) {
+		if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+		if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid field name");
+		}
+		if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where field name");
+		}
 		boolean result=false;
 
 		try {
@@ -112,6 +139,15 @@ public class Tools {
 	
 	
 	public String find(String Table,String Field,String Where,String WhereValue) {
+		if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+		if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid field name");
+		}
+		if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where field name");
+		}
 		String value="";
 		
 		try {
@@ -138,6 +174,18 @@ public class Tools {
 	
 	
 	public String find(String Table,String Field,String Where1,String WhereValue1,String Where2,String WhereValue2) {
+		if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+		if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid field name");
+		}
+		if (Where1 == null || !Where1.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where1 field name");
+		}
+		if (Where2 == null || !Where2.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid where2 field name");
+		}
 		String value="";
 		
 		try {
@@ -165,6 +213,9 @@ public class Tools {
 
 
 	public int getTableRows(String table) throws Exception {
+		if (table == null || !table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
 		int sum;
 		Connection con = JDBCUtils.getConnection();
 		String sql = "select count(*) as Sum from `"+table+"`;";
