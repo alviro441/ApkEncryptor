@@ -25,6 +25,15 @@ public class Tools {
 		boolean result=false;
 		
 		try {
+			if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid table name");
+			}
+			if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid field name");
+			}
+			if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
 			String time = TimeUtils.getCurrentTime();
 			
 			String sql = "update `"+Table+"` set `"+Field+"` = ? where `"+Where+"`=? limit 1;";
@@ -47,6 +56,15 @@ public class Tools {
 		boolean result=false;
 		
 		try {
+			if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid table name");
+			}
+			if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid field name");
+			}
+			if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
 			String time = TimeUtils.getCurrentTime();
 			
 			String sql = "update "+Table+" set "+Field+" = ? where "+Where+"=? limit 1;";
@@ -71,12 +89,22 @@ public class Tools {
 		boolean result=false;
 
 		try {
+			if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid table name");
+			}
+			if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid field name");
+			}
+			if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
 			String time = TimeUtils.getCurrentTime();
 
-			String sql = "update "+Table+" set "+Field+" = "+Field+"+"+addValue+" where "+Where+"=?;";
+			String sql = "update "+Table+" set "+Field+" = "+Field+"+? where "+Where+"=?;";
 
 			PreparedStatement ptmt=con.prepareStatement(sql);
-			ptmt.setString(1,WhereValue);
+			ptmt.setInt(1, addValue);
+			ptmt.setString(2,WhereValue);
 			ptmt.executeUpdate();
 			ptmt.close();
 
@@ -115,6 +143,15 @@ public class Tools {
 		String value="";
 		
 		try {
+			if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid table name");
+			}
+			if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid field name");
+			}
+			if (Where == null || !Where.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
 			String sql = "select "+Field+" from "+Table+" where "+Where+"=?;";
 			PreparedStatement ptmt = con.prepareStatement(sql);
 			ptmt.setString(1,WhereValue);
@@ -141,6 +178,18 @@ public class Tools {
 		String value="";
 		
 		try {
+			if (Table == null || !Table.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid table name");
+			}
+			if (Field == null || !Field.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid field name");
+			}
+			if (Where1 == null || !Where1.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
+			if (Where2 == null || !Where2.matches("^[a-zA-Z0-9_]+$")) {
+				throw new IllegalArgumentException("Invalid where column name");
+			}
 			String sql = "select "+Field+" from "+Table+" where "+Where1+"=? And  "+Where2+"=? limit 1;";
 			PreparedStatement ptmt = con.prepareStatement(sql);
 			ptmt.setString(1,WhereValue1);
@@ -166,6 +215,9 @@ public class Tools {
 
 	public int getTableRows(String table) throws Exception {
 		int sum;
+		if (table == null || !table.matches("^[a-zA-Z0-9_]+$")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
 		Connection con = JDBCUtils.getConnection();
 		String sql = "select count(*) as Sum from `"+table+"`;";
 		PreparedStatement ptmt = con.prepareStatement(sql);
